@@ -24,6 +24,7 @@ export const Route = createRootRouteWithContext<RootRouteContext>()({
       { title: t() },
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { name: 'color-scheme', content: 'light dark' },
       { name: 'apple-mobile-web-app-title', content: 'Lookup Tools' }
     ],
     links: [
@@ -66,6 +67,12 @@ function RootDocument({ children }: PropsWithChildren) {
     <html lang="en" suppressHydrationWarning={import.meta.env.DEV}>
       <head>
         <HeadContent />
+        <style>{`
+          html:not(.light, .dark) {
+            color-scheme: light dark;
+            background-color: light-dark(white, oklch(0.145 0 0));
+          }
+        `}</style>
         {import.meta.env.VITE_MAIN_INSTANCE === '1' && (
           <>
             <script
