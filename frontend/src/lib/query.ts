@@ -7,7 +7,10 @@ export const api = ky.create({
   prefixUrl: import.meta.env.VITE_API_BASE_URL
 });
 
-export function getToolQueryOptions<T>(tkey: ToolKey, q?: string) {
+export function getToolQueryOptions<T>(
+  tkey: ToolKey | 'reverse-dns',
+  q?: string
+) {
   return queryOptions({
     enabled: !!q,
     queryKey: [tkey, q],

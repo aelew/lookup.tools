@@ -12,6 +12,7 @@ from exceptions import HTTPException
 from resolvers.accounts import get_accounts
 from resolvers.dns import get_dns_records
 from resolvers.ip import get_ip_info
+from resolvers.reverse_dns import get_reverse_dns
 from resolvers.subdomains import get_subdomains
 from resolvers.whois import get_whois_record
 from utils.validators import require_query_param, require_root_domain
@@ -69,6 +70,23 @@ async def resolve_ip(query_params: QueryRequestParams):
         raise HTTPException(status_codes.HTTP_400_BAD_REQUEST, "Address is invalid")
 
     return await get_ip_info(query)
+
+
+@router.get("/reverse-dns")
+async def resolve_reverse_dns(query_params: QueryRequestParams):
+    query = require_query_param(query_params, "Address is required").strip()
+
+    try:
+        address = ip_address(query)
+    except ValueError:
+        raise HTTPException(
+            status_codes.HTTP_400_BAD_REQUEST, "Address is invalid"
+        ) from None
+
+    if "%" in query:
+        raise HTTPException(status_codes.HTTP_400_BAD_REQUEST, "Address is invalid")
+
+    return await get_reverse_dns(address)
 
 
 @router.get("/accounts")

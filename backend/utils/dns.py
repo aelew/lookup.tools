@@ -25,6 +25,18 @@ DNS_RECORD_TYPES_BY_DECIMAL = {
 }
 
 DNS_RECORD_TYPES = tuple(DNS_RECORD_TYPES_BY_DECIMAL.values())
+CLOUDFLARE_DOH_URL = "https://cloudflare-dns.com/dns-query"
+
+
+async def query_dns_json(name: str, record_type: str, endpoint=CLOUDFLARE_DOH_URL):
+    response = await niquests.aget(
+        endpoint,
+        params={"name": name, "type": record_type},
+        headers={"Accept": "application/dns-json"},
+        timeout=5,
+    )
+    response.raise_for_status()
+    return response.json()
 
 
 class DNSRecord(TypedDict):
