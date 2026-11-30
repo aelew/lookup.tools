@@ -44,7 +44,7 @@ export type ToolMetadata = (typeof TOOL_METADATA)[ToolKey];
 type Entries<T> = Array<{ [K in keyof T]: [K, T[K]] }[keyof T]>;
 export type ToolMetadataEntries = Entries<typeof TOOL_METADATA>;
 
-export const APP_NAME = 'Lookup Tools';
+export const APP_NAME = 'lookup.tools';
 export const APP_DESCRIPTION =
   'The cyber swiss army knife of lookup tools. Research information on domains, IP addresses, email addresses, and more.';
 

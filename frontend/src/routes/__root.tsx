@@ -10,7 +10,7 @@ import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { Logo } from '@/components/layout/logo';
 import { Providers } from '@/components/providers';
-import { t } from '@/lib/meta';
+import { APP_NAME, t } from '@/lib/meta';
 import styles from '../styles.css?url';
 
 interface RootRouteContext {
@@ -25,7 +25,7 @@ export const Route = createRootRouteWithContext<RootRouteContext>()({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { name: 'color-scheme', content: 'light dark' },
-      { name: 'apple-mobile-web-app-title', content: 'Lookup Tools' }
+      { name: 'apple-mobile-web-app-title', content: APP_NAME }
     ],
     links: [
       {

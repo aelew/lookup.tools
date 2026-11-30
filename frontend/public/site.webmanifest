@@ -1,6 +1,6 @@
 {
-  "name": "Lookup Tools",
-  "short_name": "Lookup Tools",
+  "name": "lookup.tools",
+  "short_name": "lookup.tools",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
