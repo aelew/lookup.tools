@@ -9,36 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ToolRouteImport } from './routes/_tool'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ToolWhoisRouteImport } from './routes/_tool.whois'
-import { Route as ToolSubdomainsRouteImport } from './routes/_tool.subdomains'
-import { Route as ToolIpRouteImport } from './routes/_tool.ip'
-import { Route as ToolEmailRouteImport } from './routes/_tool.email'
+import { Route as ToolRouteImport } from './routes/_tool'
 import { Route as ToolDnsRouteImport } from './routes/_tool.dns'
+import { Route as ToolEmailRouteImport } from './routes/_tool.email'
+import { Route as ToolIpRouteImport } from './routes/_tool.ip'
+import { Route as ToolSubdomainsRouteImport } from './routes/_tool.subdomains'
+import { Route as ToolWhoisRouteImport } from './routes/_tool.whois'
 
-const ToolRoute = ToolRouteImport.update({
-  id: '/_tool',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ToolWhoisRoute = ToolWhoisRouteImport.update({
-  id: '/whois',
-  path: '/whois',
-  getParentRoute: () => ToolRoute,
+const ToolRoute = ToolRouteImport.update({
+  id: '/_tool',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const ToolSubdomainsRoute = ToolSubdomainsRouteImport.update({
-  id: '/subdomains',
-  path: '/subdomains',
-  getParentRoute: () => ToolRoute,
-} as any)
-const ToolIpRoute = ToolIpRouteImport.update({
-  id: '/ip',
-  path: '/ip',
+const ToolDnsRoute = ToolDnsRouteImport.update({
+  id: '/dns',
+  path: '/dns',
   getParentRoute: () => ToolRoute,
 } as any)
 const ToolEmailRoute = ToolEmailRouteImport.update({
@@ -46,9 +36,19 @@ const ToolEmailRoute = ToolEmailRouteImport.update({
   path: '/email',
   getParentRoute: () => ToolRoute,
 } as any)
-const ToolDnsRoute = ToolDnsRouteImport.update({
-  id: '/dns',
-  path: '/dns',
+const ToolIpRoute = ToolIpRouteImport.update({
+  id: '/ip',
+  path: '/ip',
+  getParentRoute: () => ToolRoute,
+} as any)
+const ToolSubdomainsRoute = ToolSubdomainsRouteImport.update({
+  id: '/subdomains',
+  path: '/subdomains',
+  getParentRoute: () => ToolRoute,
+} as any)
+const ToolWhoisRoute = ToolWhoisRouteImport.update({
+  id: '/whois',
+  path: '/whois',
   getParentRoute: () => ToolRoute,
 } as any)
 
@@ -101,13 +101,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_tool': {
-      id: '/_tool'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof ToolRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -115,25 +108,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_tool/whois': {
-      id: '/_tool/whois'
-      path: '/whois'
-      fullPath: '/whois'
-      preLoaderRoute: typeof ToolWhoisRouteImport
-      parentRoute: typeof ToolRoute
+    '/_tool': {
+      id: '/_tool'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ToolRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_tool/subdomains': {
-      id: '/_tool/subdomains'
-      path: '/subdomains'
-      fullPath: '/subdomains'
-      preLoaderRoute: typeof ToolSubdomainsRouteImport
-      parentRoute: typeof ToolRoute
-    }
-    '/_tool/ip': {
-      id: '/_tool/ip'
-      path: '/ip'
-      fullPath: '/ip'
-      preLoaderRoute: typeof ToolIpRouteImport
+    '/_tool/dns': {
+      id: '/_tool/dns'
+      path: '/dns'
+      fullPath: '/dns'
+      preLoaderRoute: typeof ToolDnsRouteImport
       parentRoute: typeof ToolRoute
     }
     '/_tool/email': {
@@ -143,11 +129,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolEmailRouteImport
       parentRoute: typeof ToolRoute
     }
-    '/_tool/dns': {
-      id: '/_tool/dns'
-      path: '/dns'
-      fullPath: '/dns'
-      preLoaderRoute: typeof ToolDnsRouteImport
+    '/_tool/ip': {
+      id: '/_tool/ip'
+      path: '/ip'
+      fullPath: '/ip'
+      preLoaderRoute: typeof ToolIpRouteImport
+      parentRoute: typeof ToolRoute
+    }
+    '/_tool/subdomains': {
+      id: '/_tool/subdomains'
+      path: '/subdomains'
+      fullPath: '/subdomains'
+      preLoaderRoute: typeof ToolSubdomainsRouteImport
+      parentRoute: typeof ToolRoute
+    }
+    '/_tool/whois': {
+      id: '/_tool/whois'
+      path: '/whois'
+      fullPath: '/whois'
+      preLoaderRoute: typeof ToolWhoisRouteImport
       parentRoute: typeof ToolRoute
     }
   }
