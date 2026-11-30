@@ -4,20 +4,20 @@ version = "1.0.0"
 requires-python = ">=3.13.0, <3.14"
 dependencies = [
     "aiocache>=0.12.3",
-    "asyncwhois>=1.1.13",
-    "email-validator>=2.3.0",
+    "asyncwhois>=1.1.15",
+    "email-validator>=2.4.0",
     "holehe",
-    "niquests>=3.21.0",
-    "orjson>=3.12.0",
+    "niquests>=3.21.3",
+    "orjson>=3.13.0",
     "patch-package-py>=0.2.1",
     "robyn>=0.88.0",
     "robyn-rate-limits>=0.4.0",
-    "tldextract>=5.3.2",
+    "tldextract>=5.4.0",
 ]
 
 [dependency-groups]
 dev = [
-    "ruff>=0.16.4",
+    "ruff>=0.17.6",
 ]
 
 [tool.uv.sources]

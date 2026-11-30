@@ -1,8 +1,8 @@
 diff --git a/whodap/client.py b/whodap/client.py
-index 28e27c5..dd1879a 100644
+index 415a606..0a2da07 100644
 --- a/whodap/client.py
 +++ b/whodap/client.py
-@@ -214,6 +214,11 @@ class RDAPClient:
+@@ -250,6 +250,11 @@ class RDAPClient:
                  return None
              else:
                  raise
