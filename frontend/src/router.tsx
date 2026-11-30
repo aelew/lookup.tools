@@ -20,6 +20,7 @@ export function getRouter() {
     context: { queryClient },
     scrollRestoration: false,
     defaultPreloadStaleTime: 0,
+    notFoundMode: 'root',
     defaultNotFoundComponent: NotFound
   });
 

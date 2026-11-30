@@ -2,11 +2,11 @@ import { useQueries } from '@tanstack/react-query';
 import {
   createFileRoute,
   Link,
-  notFound,
   Outlet,
-  useLocation,
+  useChildMatches,
   useNavigate
 } from '@tanstack/react-router';
+import { cn } from 'cn';
 import {
   CircleAlertIcon,
   CircleCheckIcon,
@@ -43,8 +43,9 @@ import {
   type ToolMetadataEntries
 } from '@/lib/meta';
 import { getToolQueryOptions } from '@/lib/query';
-import { QUERY_SCHEMAS, type QueryType } from '@/lib/schema';
-import { cn } from 'cn';
+import { QUERY_SCHEMAS } from '@/lib/schema';
+
+const tools = Object.entries(TOOL_METADATA) as ToolMetadataEntries;
 
 export const Route = createFileRoute('/_tool')({
   component: ToolLayoutRouteComponent,
@@ -54,26 +55,25 @@ export const Route = createFileRoute('/_tool')({
 });
 
 function ToolLayoutRouteComponent() {
-  const { pathname } = useLocation();
-
-  const tkey = pathname.split('/').pop() as ToolKey;
-  const tool = TOOL_METADATA[tkey];
-
-  if (!tool) {
-    throw notFound();
-  }
-
+  const toolPath = useChildMatches({ select: ([child]) => child?.fullPath });
+  const activeTool = tools.find(([key]) => `/${key}` === toolPath);
   const search = Route.useSearch();
 
-  const toolsOfQueryType = Object.entries(TOOL_METADATA).filter(
-    ([_, t]) =>
-      t.queryType === tool.queryType && //
-      !t.disableUniversalLookup
-  ) as ToolMetadataEntries;
+  const toolsOfQueryType = tools.filter(
+    ([, tool]) =>
+      tool.queryType === activeTool?.[1].queryType &&
+      !tool.disableUniversalLookup
+  );
 
   const queries = useQueries({
     queries: toolsOfQueryType.map(([k]) => getToolQueryOptions(k, search.q))
   });
+
+  if (!activeTool) {
+    return <Outlet />;
+  }
+
+  const [tkey, tool] = activeTool;
 
   if (search.q) {
     return (
@@ -95,7 +95,7 @@ function ToolLayoutRouteComponent() {
             </div>
 
             <div className="w-full max-w-64">
-              <ToolForm variant="compact" queryType={tool.queryType} />
+              <ToolForm variant="compact" toolKey={tkey} />
             </div>
           </div>
         </header>
@@ -184,7 +184,7 @@ function ToolLayoutRouteComponent() {
 
       <Card className="mx-auto w-full max-w-sm">
         <CardContent>
-          <ToolForm queryType={tool.queryType} />
+          <ToolForm toolKey={tkey} />
         </CardContent>
       </Card>
 
@@ -194,13 +194,13 @@ function ToolLayoutRouteComponent() {
 }
 
 interface ToolFormProps {
-  queryType: QueryType;
+  toolKey: ToolKey;
   variant?: 'default' | 'compact';
 }
 
-function ToolForm({ queryType, variant = 'default' }: ToolFormProps) {
+function ToolForm({ toolKey, variant = 'default' }: ToolFormProps) {
+  const { queryType } = TOOL_METADATA[toolKey];
   const navigate = useNavigate();
-  const { pathname } = useLocation();
   const { isDesktop } = useMediaQuery();
   const [error, setError] = useState<string>();
 
@@ -221,7 +221,7 @@ function ToolForm({ queryType, variant = 'default' }: ToolFormProps) {
     setError(undefined);
 
     navigate({
-      to: pathname,
+      to: `/${toolKey}`,
       search: parseResult.data
     });
   }

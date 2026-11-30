@@ -23,7 +23,8 @@ export const Route = createRootRouteWithContext<RootRouteContext>()({
     meta: [
       { title: t() },
       { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' }
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { name: 'apple-mobile-web-app-title', content: 'Lookup Tools' }
     ],
     links: [
       {
@@ -49,10 +50,6 @@ export const Route = createRootRouteWithContext<RootRouteContext>()({
         rel: 'apple-touch-icon',
         sizes: '180x180',
         href: '/apple-touch-icon.png'
-      },
-      {
-        name: 'apple-mobile-web-app-title',
-        content: 'Lookup Tools'
       },
       {
         rel: 'manifest',
