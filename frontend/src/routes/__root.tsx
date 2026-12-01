@@ -9,6 +9,7 @@ import type { PropsWithChildren } from 'react';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { Logo } from '@/components/layout/logo';
+import { PlausibleAnalytics } from '@/components/plausible-analytics';
 import { Providers } from '@/components/providers';
 import { APP_NAME, t } from '@/lib/meta';
 import styles from '../styles.css?url';
@@ -73,19 +74,6 @@ function RootDocument({ children }: PropsWithChildren) {
             background-color: light-dark(white, oklch(0.145 0 0));
           }
         `}</style>
-        {import.meta.env.VITE_MAIN_INSTANCE === '1' && (
-          <>
-            <script
-              src="https://pa.aelew.dev/js/pa-riSECZHCgWmjtqo3VRd0P.js"
-              async
-            />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()`
-              }}
-            />
-          </>
-        )}
       </head>
       <body className="relative flex min-h-screen flex-col">
         <Providers queryClient={queryClient}>
@@ -94,6 +82,7 @@ function RootDocument({ children }: PropsWithChildren) {
           <Footer />
         </Providers>
         <Logo className="pointer-events-none fixed top-1/6 left-1/3 -z-50 size-48 opacity-5 select-none sm:size-64 lg:top-1/10 lg:size-128" />
+        {import.meta.env.VITE_MAIN_INSTANCE === '1' && <PlausibleAnalytics />}
         <Scripts />
       </body>
     </html>
