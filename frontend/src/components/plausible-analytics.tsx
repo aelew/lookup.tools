@@ -15,7 +15,7 @@ function isNotFoundMatch(match: AnyRouteMatch) {
   return match._notFound || match.status === 'notFound';
 }
 
-export function PlausibleAnalytics({ scriptUrl }: { scriptUrl: string }) {
+export function PlausibleAnalytics({ src }: { src: string }) {
   const router = useRouter();
   const shouldLoad = useRouterState({
     select: ({ matches, resolvedLocation, status }) =>
@@ -44,10 +44,10 @@ export function PlausibleAnalytics({ scriptUrl }: { scriptUrl: string }) {
     );
 
     const script = document.createElement('script');
-    script.src = scriptUrl;
+    script.src = src;
     script.async = true;
     document.head.appendChild(script);
-  }, [router, scriptUrl, shouldLoad]);
+  }, [router, src, shouldLoad]);
 
   return null;
 }
