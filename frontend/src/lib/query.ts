@@ -4,7 +4,8 @@ import ky from 'ky';
 import type { ToolKey } from './meta';
 
 export const api = ky.create({
-  prefixUrl: import.meta.env.VITE_API_BASE_URL
+  prefixUrl: import.meta.env.VITE_API_BASE_URL,
+  timeout: 15_000
 });
 
 export function getToolQueryOptions<T>(
