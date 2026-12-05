@@ -5,9 +5,6 @@ import {
 } from '@tanstack/react-router';
 import { useEffect } from 'react';
 
-const PLAUSIBLE_SCRIPT_URL =
-  'https://pa.aelew.dev/js/pa-riSECZHCgWmjtqo3VRd0P.js';
-
 declare global {
   interface Window {
     plausible?: (...args: Array<unknown>) => void;
@@ -18,7 +15,7 @@ function isNotFoundMatch(match: AnyRouteMatch) {
   return match._notFound || match.status === 'notFound';
 }
 
-export function PlausibleAnalytics() {
+export function PlausibleAnalytics({ scriptUrl }: { scriptUrl: string }) {
   const router = useRouter();
   const shouldLoad = useRouterState({
     select: ({ matches, resolvedLocation, status }) =>
@@ -47,10 +44,10 @@ export function PlausibleAnalytics() {
     );
 
     const script = document.createElement('script');
-    script.src = PLAUSIBLE_SCRIPT_URL;
+    script.src = scriptUrl;
     script.async = true;
     document.head.appendChild(script);
-  }, [router, shouldLoad]);
+  }, [router, scriptUrl, shouldLoad]);
 
   return null;
 }

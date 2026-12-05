@@ -82,7 +82,11 @@ function RootDocument({ children }: PropsWithChildren) {
           <Footer />
         </Providers>
         <Logo className="pointer-events-none fixed top-1/6 left-1/3 -z-50 size-48 opacity-5 select-none sm:size-64 lg:top-1/10 lg:size-128" />
-        {import.meta.env.VITE_MAIN_INSTANCE === '1' && <PlausibleAnalytics />}
+        {import.meta.env.VITE_PLAUSIBLE_SCRIPT_URL && (
+          <PlausibleAnalytics
+            scriptUrl={import.meta.env.VITE_PLAUSIBLE_SCRIPT_URL}
+          />
+        )}
         <Scripts />
       </body>
     </html>
