@@ -5,7 +5,10 @@ from collections import defaultdict
 from typing import TypedDict
 
 import niquests
+from niquests.exceptions import RequestException
+from robyn import status_codes
 
+from exceptions import HTTPException
 from utils.net import is_cloudflare_ip
 
 DNS_RECORD_TYPES_BY_DECIMAL = {
@@ -53,7 +56,7 @@ class DNSResolver:
 
         return (1, record["name"])
 
-    async def resolve_record(self, _domain: str, _type: str) -> DNSRecord:
+    async def resolve_record(self, _domain: str, _type: str) -> list[DNSRecord]:
         raise NotImplementedError
 
     async def resolve_records(self, domain: str) -> dict[str, list[DNSRecord]]:
@@ -95,20 +98,19 @@ class CloudflareDNSResolver(DNSResolver):
             "attributes": attributes,
         }
 
-    async def resolve_record(self, domain: str, type: str) -> DNSRecord:
-        res = await niquests.aget(
-            f"https://cloudflare-dns.com/dns-query?name={domain}&type={type}",
-            headers={
-                "Accept": "application/dns-json",
-            },
-        )
+    async def resolve_record(self, domain: str, record_type: str) -> list[DNSRecord]:
+        try:
+            data = await query_dns_json(domain, record_type)
+        except RequestException as exc:
+            raise HTTPException(
+                status_codes.HTTP_502_BAD_GATEWAY, "DNS lookup failed"
+            ) from exc
 
-        data = res.json()
+        status = data.get("Status")
+        if status not in (0, 3) or data.get("TC"):
+            raise HTTPException(status_codes.HTTP_502_BAD_GATEWAY, "DNS lookup failed")
 
-        if "Answer" in data:
-            return [self._normalize_record(r) for r in data["Answer"]]
+        if status == 3:
+            raise HTTPException(status_codes.HTTP_404_NOT_FOUND, "Domain not found")
 
-        if "Authority" in data:
-            return [self._normalize_record(r) for r in data["Authority"]]
-
-        raise RuntimeError(f"Unknown DNS query response (domain={domain}, type={type})")
+        return [self._normalize_record(record) for record in data.get("Answer", [])]
