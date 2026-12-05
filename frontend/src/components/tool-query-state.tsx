@@ -1,5 +1,5 @@
 import type { UseQueryResult } from '@tanstack/react-query';
-import { CircleAlertIcon, RefreshCwIcon } from 'lucide-react';
+import { CircleAlertIcon, RefreshCwIcon, SearchXIcon } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
 
 import {
@@ -11,13 +11,16 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getLookupState, type LookupQuery } from '@/lib/query';
 
 interface ToolQueryStateProps extends PropsWithChildren {
-  query: Pick<UseQueryResult, 'isPending' | 'isError' | 'refetch'>;
+  query: LookupQuery & Pick<UseQueryResult, 'refetch'>;
 }
 
 export function ToolQueryState({ children, query }: ToolQueryStateProps) {
-  if (query.isPending) {
+  const state = getLookupState(query);
+
+  if (state.status === 'pending') {
     return (
       <Card aria-busy="true" aria-label="Loading lookup results" role="status">
         <CardContent className="flex min-h-24 flex-col justify-center gap-2">
@@ -29,7 +32,16 @@ export function ToolQueryState({ children, query }: ToolQueryStateProps) {
     );
   }
 
-  if (query.isError) {
+  if (state.status === 'empty') {
+    return (
+      <Alert className="mx-auto max-w-lg" role="status">
+        <SearchXIcon aria-hidden="true" />
+        <AlertTitle>{state.message}</AlertTitle>
+      </Alert>
+    );
+  }
+
+  if (state.status === 'error') {
     return (
       <Alert className="mx-auto max-w-lg">
         <CircleAlertIcon />

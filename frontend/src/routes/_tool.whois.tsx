@@ -55,12 +55,13 @@ function RouteComponent() {
   const query = useQuery(getToolQueryOptions<WHOISLookupResponse>('whois', q));
   const [viewMode, setViewMode] = useState<'normalized' | 'raw'>('normalized');
 
-  const result = query.data?.data;
-  const raw = query.data?.raw;
+  const response = query.data;
 
-  if (!result) {
+  if (!response?.data) {
     return <ToolQueryState query={query} />;
   }
+
+  const { data: result, raw } = response;
 
   const getContactInfoKeys = (
     contact: 'registrant' | 'admin' | 'billing' | 'tech'

@@ -13,7 +13,8 @@ import {
   CornerDownLeftIcon,
   EthernetPortIcon,
   MailIcon,
-  MapPinIcon
+  MapPinIcon,
+  SearchXIcon
 } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { match } from 'ts-pattern';
@@ -42,7 +43,7 @@ import {
   type ToolKey,
   type ToolMetadataEntries
 } from '@/lib/meta';
-import { getToolQueryOptions } from '@/lib/query';
+import { getLookupState, getToolQueryOptions } from '@/lib/query';
 import { QUERY_SCHEMAS } from '@/lib/schema';
 
 const tools = Object.entries(TOOL_METADATA) as ToolMetadataEntries;
@@ -105,11 +106,20 @@ function ToolLayoutRouteComponent() {
             <div className="overflow-x-auto py-2">
               <TabsList>
                 {toolsOfQueryType.map(([key, t], i) => {
-                  const query = queries[i];
+                  const state = getLookupState(queries[i]);
 
                   let icon;
                   let statusLabel;
-                  switch (query.status) {
+                  switch (state.status) {
+                    case 'empty':
+                      icon = (
+                        <SearchXIcon
+                          aria-hidden="true"
+                          className="text-muted-foreground"
+                        />
+                      );
+                      statusLabel = state.message;
+                      break;
                     case 'error':
                       icon = (
                         <CircleAlertIcon

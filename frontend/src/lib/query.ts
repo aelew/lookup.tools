@@ -1,5 +1,5 @@
-import { queryOptions } from '@tanstack/react-query';
-import ky from 'ky';
+import { queryOptions, type UseQueryResult } from '@tanstack/react-query';
+import ky, { isHTTPError } from 'ky';
 
 import type { ToolKey } from './meta';
 
@@ -8,16 +8,88 @@ export const api = ky.create({
   timeout: 15_000
 });
 
-export function getToolQueryOptions<T>(
-  tkey: ToolKey | 'reverse-dns',
+type LookupTool = ToolKey | 'reverse-dns';
+type LookupResponse = { data: unknown; emptyMessage?: string };
+type EmptyLookupResponse = { data: null; emptyMessage: string };
+
+export type LookupQuery = Pick<
+  UseQueryResult<LookupResponse>,
+  'status' | 'data'
+>;
+
+export function getLookupState({ status, data }: LookupQuery) {
+  if (status === 'success' && data?.emptyMessage) {
+    return { status: 'empty' as const, message: data.emptyMessage };
+  }
+
+  return { status };
+}
+
+async function fetchLookup<T extends LookupResponse>(
+  tool: LookupTool,
+  q?: string
+): Promise<T | EmptyLookupResponse> {
+  try {
+    return await api
+      .get(`v1/resolve/${tool}`, { searchParams: { q } })
+      .json<T>();
+  } catch (error) {
+    if (
+      (tool === 'dns' || tool === 'whois') &&
+      isHTTPError(error) &&
+      error.response.status === 404
+    ) {
+      const body = await error.response
+        .clone()
+        .json()
+        .catch(() => null);
+
+      if (
+        body !== null &&
+        typeof body === 'object' &&
+        'error' in body &&
+        body.error === 'Domain not found'
+      ) {
+        return { data: null, emptyMessage: body.error };
+      }
+    }
+
+    throw error;
+  }
+}
+
+function selectLookupResponse<T extends LookupResponse>(
+  tool: LookupTool,
+  response: T | EmptyLookupResponse
+) {
+  const { data } = response;
+
+  if (tool === 'subdomains' && Array.isArray(data) && data.length === 0) {
+    return { data: null, emptyMessage: 'No subdomains found' };
+  }
+
+  if (
+    tool === 'dns' &&
+    data !== null &&
+    typeof data === 'object' &&
+    Object.values(data).every(
+      (records) => Array.isArray(records) && records.length === 0
+    )
+  ) {
+    return { data: null, emptyMessage: 'No DNS records found' };
+  }
+
+  return response;
+}
+
+export function getToolQueryOptions<T extends LookupResponse>(
+  tool: LookupTool,
   q?: string
 ) {
   return queryOptions({
     enabled: !!q,
-    queryKey: [tkey, q],
-    queryFn: () =>
-      api
-        .get(`v1/resolve/${tkey}`, { searchParams: { q } }) //
-        .json<T>()
+    queryKey: [tool, q],
+    queryFn: () => fetchLookup<T>(tool, q),
+    select: (response) => selectLookupResponse(tool, response)
   });
 }
