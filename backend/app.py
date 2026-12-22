@@ -1,7 +1,7 @@
 import os
 from http import HTTPStatus
 
-import orjson
+import meteorjson
 from robyn import ALLOW_CORS, Request, Response, Robyn, status_codes
 from robyn.logger import logger
 from robyn_rate_limits import InMemoryStore, RateLimiter
@@ -17,7 +17,7 @@ limiter = RateLimiter(
     limit_ttl=60,
     exceeded_response=Response(
         status_code=status_codes.HTTP_429_TOO_MANY_REQUESTS,
-        description=orjson.dumps({"error": HTTPStatus.TOO_MANY_REQUESTS.phrase}),
+        description=meteorjson.dumps({"error": HTTPStatus.TOO_MANY_REQUESTS.phrase}),
         headers={"Content-Type": "application/json"},
     ),
 )

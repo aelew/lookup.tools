@@ -1,4 +1,4 @@
-import orjson
+import meteorjson
 from asyncwhois.client import DomainClient
 from asyncwhois.errors import NotFoundError
 from robyn import status_codes
@@ -82,11 +82,11 @@ async def get_whois_record(root_domain: str):
 
     del normalized_output["domain_name"]
 
-    normalized_output = orjson.loads(
-        orjson.dumps(
+    normalized_output = meteorjson.loads(
+        meteorjson.dumps(
             normalized_output,
             default=str,
-            option=orjson.OPT_NON_STR_KEYS,
+            option=meteorjson.OPT_NON_STR_KEYS,
         )
     )
 

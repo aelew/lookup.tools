@@ -1,4 +1,4 @@
-import orjson
+import meteorjson
 from aiocache import SimpleMemoryCache, cached, caches
 from aiocache.serializers import BaseSerializer
 
@@ -7,13 +7,13 @@ DEFAULT_ALIAS = "default"
 
 class CacheDataSerializer(BaseSerializer):
     def dumps(self, value):
-        return orjson.dumps(value).decode("utf-8")
+        return meteorjson.dumps(value).decode("utf-8")
 
     def loads(self, value):
         if value is None:
             return None
 
-        return orjson.loads(value)
+        return meteorjson.loads(value)
 
 
 caches.set_config(

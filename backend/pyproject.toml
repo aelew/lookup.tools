@@ -7,8 +7,8 @@ dependencies = [
     "asyncwhois>=1.1.15",
     "email-validator>=2.4.0",
     "holehe",
-    "niquests>=3.21.3",
-    "orjson>=3.13.0",
+    "meteorjson[orjson]>=3.13.0",
+    "niquests>=3.21.6",
     "patch-package-py>=0.2.1",
     "robyn>=0.88.0",
     "robyn-rate-limits>=0.4.0",
@@ -17,8 +17,12 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "ruff>=0.17.6",
+    "ruff>=0.17.8",
 ]
+
+[tool.uv]
+# Robyn still requires orjson, so use meteorjson's compatibility extra
+exclude-dependencies = ["orjson"]
 
 [tool.uv.sources]
 holehe = { git = "https://github.com/megadose/holehe" }

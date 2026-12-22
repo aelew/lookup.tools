@@ -3,7 +3,7 @@ from http import HTTPStatus
 from ipaddress import ip_address
 from urllib.parse import unquote
 
-import orjson
+import meteorjson
 from email_validator import EmailNotValidError, validate_email
 from robyn import Response, SubRouter, status_codes
 from robyn.robyn import QueryParams
@@ -37,7 +37,7 @@ def handle_exception(error: Exception):
 
     return Response(
         status_code=status_code,
-        description=orjson.dumps({"error": detail}),
+        description=meteorjson.dumps({"error": detail}),
         headers={"Content-Type": "application/json"},
     )
 
