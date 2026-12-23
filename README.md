@@ -1,6 +1,7 @@
 # 🔎&nbsp;&nbsp;lookup.tools
 
-The cyber swiss army knife of lookup tools. Research information on domains, IP addresses, emails, phone numbers, and more.  
+The cyber swiss army knife of lookup tools. Research information on domains, IP addresses, email addresses, phone numbers, and more.
+
 Check it out in action at https://lookup.tools!
 
 ## Built with
