@@ -1,8 +1,6 @@
 'use client';
 
-import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
-import type { QueryClient } from '@tanstack/react-query';
-import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
+import { QueryClientProvider, type QueryClient } from '@tanstack/react-query';
 import type { PropsWithChildren } from 'react';
 import { ThemeProvider } from 'tanstack-theme-kit';
 
@@ -10,13 +8,6 @@ export function Providers({
   queryClient,
   children
 }: PropsWithChildren<{ queryClient: QueryClient }>) {
-  const persister = createAsyncStoragePersister({
-    storage:
-      typeof window !== 'undefined'
-        ? window.localStorage //
-        : undefined
-  });
-
   return (
     <ThemeProvider
       enableSystem
@@ -24,12 +15,7 @@ export function Providers({
       defaultTheme="system"
       disableTransitionOnChange
     >
-      <PersistQueryClientProvider
-        client={queryClient}
-        persistOptions={{ persister }}
-      >
-        {children}
-      </PersistQueryClientProvider>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     </ThemeProvider>
   );
 }

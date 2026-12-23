@@ -21,6 +21,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { match } from 'ts-pattern';
 import z from 'zod';
 
+import { PersistedQueries } from '@/components/persisted-queries';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -57,6 +58,14 @@ export const Route = createFileRoute('/_tool')({
 });
 
 function ToolLayoutRouteComponent() {
+  return (
+    <PersistedQueries>
+      <ToolLayout />
+    </PersistedQueries>
+  );
+}
+
+function ToolLayout() {
   const toolPath = useChildMatches({ select: ([child]) => child?.fullPath });
   const activeTool = tools.find(([key]) => `/${key}` === toolPath);
   const search = Route.useSearch();
