@@ -85,9 +85,11 @@ export function createDataActionPlan({
 
   return {
     actions,
+
     async perform(action: ExecutableDataAction) {
       if (action.kind === 'copy') {
         await effects.copy(action.value);
+
         return;
       }
 

@@ -20,6 +20,7 @@ export default function useMediaQuery() {
       } else {
         setDevice('desktop');
       }
+
       setDimensions({
         width: window.innerWidth,
         height: window.innerHeight

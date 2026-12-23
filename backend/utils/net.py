@@ -16,6 +16,7 @@ def _close_connection_when_done(
 ) -> None:
     if not task.done():
         task.add_done_callback(_close_connection_when_done)
+
         return
 
     if task.cancelled() or task.exception() is not None:
@@ -38,9 +39,11 @@ async def ping(server: str, port=80, timeout=3) -> str | None:
         return addr_info[0]
     except (TimeoutError, OSError):
         _close_connection_when_done(connection_task)
+
         return None
     except asyncio.CancelledError:
         _close_connection_when_done(connection_task)
+
         raise
 
 
@@ -87,6 +90,7 @@ def get_cloudflare_ip_ranges() -> list | None:
 
 def is_cloudflare_ip(address: str) -> bool | None:
     cf_ranges = get_cloudflare_ip_ranges()
+
     if cf_ranges is None:
         return None
 

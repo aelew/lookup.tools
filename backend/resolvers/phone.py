@@ -88,6 +88,7 @@ def _get_location(
 def _get_carrier(number: PhoneNumber, block: dict[str, str] | None) -> dict | None:
     if block and block.get("company-name"):
         legal_name = " ".join(block["company-name"].split())
+
         return {"name": get_carrier_name(legal_name), "legal_name": legal_name}
 
     if name := phone_carrier.name_for_number(number, LOCALE):
@@ -98,6 +99,7 @@ def _get_carrier(number: PhoneNumber, block: dict[str, str] | None) -> dict | No
 
 def _get_time_zones(number: PhoneNumber) -> list[str]:
     zones = timezone.time_zones_for_number(number)
+
     return [zone for zone in zones if zone != timezone.UNKNOWN_TIMEZONE]
 
 

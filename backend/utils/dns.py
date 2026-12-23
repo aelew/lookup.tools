@@ -39,6 +39,7 @@ async def query_dns_json(name: str, record_type: str, endpoint=CLOUDFLARE_DOH_UR
         timeout=5,
     )
     response.raise_for_status()
+
     return response.json()
 
 
@@ -107,6 +108,7 @@ class CloudflareDNSResolver(DNSResolver):
             ) from exc
 
         status = data.get("Status")
+
         if status not in (0, 3) or data.get("TC"):
             raise HTTPException(status_codes.HTTP_502_BAD_GATEWAY, "DNS lookup failed")
 

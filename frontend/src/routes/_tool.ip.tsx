@@ -32,6 +32,7 @@ export const Route = createFileRoute('/_tool/ip')({
 
 function RouteComponent() {
   const { q } = Route.useSearch();
+
   if (!q) {
     throw notFound();
   }
@@ -200,6 +201,7 @@ function IPAddressDetails({
                 }
 
                 const val = value();
+
                 if (!val) {
                   return null;
                 }

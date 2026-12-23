@@ -21,4 +21,5 @@ async def get_reverse_dns(address: IPv4Address | IPv6Address):
         for record in response.get("Answer", [])
         if record["type"] == 12
     ]
+
     return {"q": str(address), "data": {"name": name, "records": records}}

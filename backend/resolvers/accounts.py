@@ -28,4 +28,5 @@ async def check_accounts(
 @cache_route("accounts", ttl=60 * 60)  # 1h
 async def get_accounts(query: str):
     data = await check_accounts(query)
+
     return {"q": query, "data": data}

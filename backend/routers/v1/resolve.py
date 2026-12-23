@@ -46,18 +46,21 @@ def handle_exception(error: Exception):
 @router.get("/dns")
 async def resolve_dns(query_params: QueryRequestParams):
     root_domain = require_root_domain(query_params)
+
     return await get_dns_records(root_domain)
 
 
 @router.get("/whois")
 async def resolve_whois(query_params: QueryRequestParams):
     root_domain = require_root_domain(query_params)
+
     return await get_whois_record(root_domain)
 
 
 @router.get("/subdomains")
 async def resolve_subdomains(query_params: QueryRequestParams):
     root_domain = require_root_domain(query_params)
+
     return await get_subdomains(root_domain)
 
 
@@ -110,6 +113,7 @@ async def resolve_accounts(query_params: QueryRequestParams):
 async def resolve_phone(query_params: QueryRequestParams):
     query = require_query_param(query_params, "Phone number is required")
     query = unquote(query)
+
     # a "+" after the first character is a form-encoded space
     query = query[:1] + query[1:].replace("+", " ")
     number = parse_phone_number(query)

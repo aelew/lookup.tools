@@ -28,6 +28,7 @@ export const Route = createFileRoute('/_tool/subdomains')({
 
 function RouteComponent() {
   const { q } = Route.useSearch();
+
   if (!q) {
     throw notFound();
   }

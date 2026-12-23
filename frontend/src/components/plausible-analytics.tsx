@@ -35,6 +35,7 @@ export function PlausibleAnalytics({ src }: { src: string }) {
         o: {
           transformRequest: (payload: unknown) => {
             const location = router.parseLocation(router.history.location);
+
             return router.matchRoutes(location).some(isNotFoundMatch)
               ? null
               : payload;

@@ -16,6 +16,7 @@ async def fetch_crtname_subdomains(root_domain: str) -> set[str]:
         params={"apex": root_domain, "format": "json"},
         timeout=15,
     )
+
     if not res.ok:
         raise RuntimeError(f"crt.name lookup failed (status_code={res.status_code})")
 
@@ -29,6 +30,7 @@ async def fetch_crtsh_subdomains(root_domain: str) -> set[str]:
         retries=Retry(total=5, status_forcelist=[502]),
         timeout=30,
     )
+
     if not res.ok:
         raise RuntimeError(f"crt.sh lookup failed (status_code={res.status_code})")
 

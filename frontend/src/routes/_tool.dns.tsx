@@ -54,6 +54,7 @@ export const Route = createFileRoute('/_tool/dns')({
 
 function RouteComponent() {
   const { q } = Route.useSearch();
+
   if (!q) {
     throw notFound();
   }

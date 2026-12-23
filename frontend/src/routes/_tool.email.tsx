@@ -55,6 +55,7 @@ function RouteComponent() {
               if (registeredA !== registeredB) {
                 return registeredA ? -1 : 1;
               }
+
               // alphabetically
               return websiteA.localeCompare(websiteB);
             })

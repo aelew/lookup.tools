@@ -120,6 +120,7 @@ function ToolLayout() {
 
                   let icon;
                   let statusLabel;
+
                   switch (state.status) {
                     case 'empty':
                       icon = (
@@ -129,7 +130,9 @@ function ToolLayout() {
                         />
                       );
                       statusLabel = state.message;
+
                       break;
+
                     case 'error':
                       icon = (
                         <CircleAlertIcon
@@ -138,7 +141,9 @@ function ToolLayout() {
                         />
                       );
                       statusLabel = 'Failed';
+
                       break;
+
                     case 'success':
                       icon = (
                         <CircleCheckIcon
@@ -147,12 +152,15 @@ function ToolLayout() {
                         />
                       );
                       statusLabel = 'Ready';
+
                       break;
+
                     default:
                       icon = (
                         <Spinner aria-hidden="true" className="opacity-50" />
                       );
                       statusLabel = 'Loading';
+
                       break;
                   }
 
@@ -228,13 +236,13 @@ function ToolForm({ toolKey, variant = 'default' }: ToolFormProps) {
     e.preventDefault();
 
     const formData = new FormData(e.currentTarget);
-
     const parseResult = z
       .object({ q: QUERY_SCHEMAS[queryType] })
       .safeParse({ q: formData.get('q') });
 
     if (!parseResult.success) {
       setError(parseResult.error.issues[0].message);
+
       return;
     }
 

@@ -54,6 +54,7 @@ const LINE_TYPE_LABELS: Record<PhoneLineType, string> = {
 
 function getLineTypeLabel(result: PhoneResult) {
   const label = LINE_TYPE_LABELS[result.line_type];
+
   return result.is_line_type_inferred ? `Likely ${label.toLowerCase()}` : label;
 }
 
@@ -104,6 +105,7 @@ function formatDate(value: string | null) {
 
 function RouteComponent() {
   const { q } = Route.useSearch();
+
   if (!q) {
     throw notFound();
   }

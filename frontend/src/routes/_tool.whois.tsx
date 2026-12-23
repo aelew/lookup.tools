@@ -48,6 +48,7 @@ export const Route = createFileRoute('/_tool/whois')({
 
 function RouteComponent() {
   const { q } = Route.useSearch();
+
   if (!q) {
     throw notFound();
   }
@@ -268,9 +269,11 @@ function RouteComponent() {
                         return null;
                       }
                       const val = value();
+
                       if (!val) {
                         return null;
                       }
+
                       return (
                         <TableRow key={label}>
                           <TableCell className="w-36 align-top font-medium">

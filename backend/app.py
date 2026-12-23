@@ -31,6 +31,7 @@ ALLOW_CORS(app, allowed_origins)
 @app.before_request()
 def middleware(request: Request):
     path = request.url.path
+
     if not request.query_params.empty():
         params = "&".join(
             f"{key}={values[0]}"
@@ -39,6 +40,7 @@ def middleware(request: Request):
         path = f"{path}?{params}"
 
     logger.info(f"{request.method} {path}")
+
     return limiter.handle_request(app, request)
 
 
