@@ -35,6 +35,13 @@ export const TOOL_METADATA = {
     description:
       'Locate sites with created accounts and other information associated with an email address.',
     disableUniversalLookup: true
+  },
+  phone: {
+    queryType: 'phone',
+    name: 'Phone Number Lookup',
+    description:
+      'Discover information about a phone number, including its carrier, line type, and location.',
+    disableUniversalLookup: false
   }
 } as const;
 
@@ -46,7 +53,7 @@ export type ToolMetadataEntries = Entries<typeof TOOL_METADATA>;
 
 export const APP_NAME = 'lookup.tools';
 export const APP_DESCRIPTION =
-  'The cyber swiss army knife of lookup tools. Research information on domains, IP addresses, email addresses, and more.';
+  'The cyber swiss army knife of lookup tools. Research information on domains, IP addresses, emails, phone numbers, and more.';
 
 export function t(s?: string) {
   return s ? `${s} | ${APP_NAME}` : APP_NAME;

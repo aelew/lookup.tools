@@ -14,6 +14,7 @@ import {
   EthernetPortIcon,
   MailIcon,
   MapPinIcon,
+  PhoneIcon,
   SearchXIcon
 } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
@@ -358,6 +359,48 @@ function ToolForm({ toolKey, variant = 'default' }: ToolFormProps) {
                 </InputGroupButton>
               </InputGroup>
               <FieldError id="email-error">{error}</FieldError>
+            </Field>
+          </FieldGroup>
+        ))
+        .with('phone', () => (
+          <FieldGroup>
+            <Field data-invalid={!!error}>
+              <FieldLabel
+                className={cn(variant === 'compact' && 'sr-only')}
+                htmlFor="phone"
+              >
+                Phone Number
+              </FieldLabel>
+
+              <InputGroup className="shadow-lg/5">
+                <InputGroupAddon>
+                  <PhoneIcon className="mr-0.5" />
+                </InputGroupAddon>
+
+                <InputGroupInput
+                  aria-describedby={error ? 'phone-error' : undefined}
+                  aria-invalid={!!error}
+                  placeholder="+1 415 555 0132"
+                  data-form-type="other"
+                  data-1p-ignore="true"
+                  data-bwignore="true"
+                  data-lpignore="true"
+                  autoComplete="off"
+                  type="tel"
+                  id="phone"
+                  name="q"
+                  onChange={() => setError(undefined)}
+                />
+
+                <InputGroupButton
+                  aria-label="Look up phone number"
+                  size="icon-sm"
+                  type="submit"
+                >
+                  <CornerDownLeftIcon />
+                </InputGroupButton>
+              </InputGroup>
+              <FieldError id="phone-error">{error}</FieldError>
             </Field>
           </FieldGroup>
         ))

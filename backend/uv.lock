@@ -63,6 +63,7 @@ dependencies = [
     { name = "meteorjson", extra = ["orjson"] },
     { name = "niquests" },
     { name = "patch-package-py" },
+    { name = "phonenumbers" },
     { name = "robyn" },
     { name = "robyn-rate-limits" },
     { name = "tldextract" },
@@ -82,6 +83,7 @@ requires-dist = [
     { name = "meteorjson", extras = ["orjson"], specifier = ">=3.13.0" },
     { name = "niquests", specifier = ">=3.21.6" },
     { name = "patch-package-py", specifier = ">=0.2.1" },
+    { name = "phonenumbers", specifier = ">=9.0.46" },
     { name = "robyn", specifier = ">=0.88.0" },
     { name = "robyn-rate-limits", specifier = ">=0.4.0" },
     { name = "tldextract", specifier = ">=5.4.0" },
@@ -502,6 +504,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d9/5a/32b50c077c86bfccc7bed4881c5a2b823518f5450a30e639db5d3711952e/pfzy-0.3.4.tar.gz", hash = "sha256:717ea765dd10b63618e7298b2d98efd819e0b30cd5905c9707223dceeb94b3f1", size = 8396, upload-time = "2022-01-28T02:26:17.946Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/8c/d7/8ff98376b1acc4503253b685ea09981697385ce344d4e3935c2af49e044d/pfzy-0.3.4-py3-none-any.whl", hash = "sha256:5f50d5b2b3207fa72e7ec0ef08372ef652685470974a107d0d4999fc5a903a96", size = 8537, upload-time = "2022-01-28T02:26:16.047Z" },
+]
+
+[[package]]
+name = "phonenumbers"
+version = "9.0.46"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/9a/62/cd8ba4905e5432ceea95b997cfeec878b8899d1f82c65ae72f9ef229c358/phonenumbers-9.0.46.tar.gz", hash = "sha256:8d06606ae07b942d7b0824f22ca07e42e434ab13d3fc72a2ae7f4f577c4f0dfb", size = 2227626, upload-time = "2026-12-21T11:42:04.396Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/28/3a/77a13bee1669b218842e2ec49f1e8c13fc35585863d7faf39f78645fc726/phonenumbers-9.0.46-py2.py3-none-any.whl", hash = "sha256:d136471fcdcffcb335afe2707fbb741cc6e607186ca0e067922714a4ff352b83", size = 2498927, upload-time = "2026-12-21T11:42:02.831Z" },
 ]
 
 [[package]]

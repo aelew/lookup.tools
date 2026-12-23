@@ -12,6 +12,7 @@ from exceptions import HTTPException
 from resolvers.accounts import get_accounts
 from resolvers.dns import get_dns_records
 from resolvers.ip import get_ip_info
+from resolvers.phone import get_phone_info, parse_phone_number
 from resolvers.reverse_dns import get_reverse_dns
 from resolvers.subdomains import get_subdomains
 from resolvers.whois import get_whois_record
@@ -103,3 +104,14 @@ async def resolve_accounts(query_params: QueryRequestParams):
         )
 
     return await get_accounts(query)
+
+
+@router.get("/phone")
+async def resolve_phone(query_params: QueryRequestParams):
+    query = require_query_param(query_params, "Phone number is required")
+    query = unquote(query)
+    # a "+" after the first character is a form-encoded space
+    query = query[:1] + query[1:].replace("+", " ")
+    number = parse_phone_number(query)
+
+    return await get_phone_info(number)

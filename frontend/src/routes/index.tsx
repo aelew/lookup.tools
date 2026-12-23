@@ -22,7 +22,7 @@ export const Route = createFileRoute('/')({
   component: RouteComponent,
   head: () => ({
     meta: [
-      { title: t('Domain, IP, & Email Intelligence') },
+      { title: t('Domain, IP, Email, & Phone Intelligence') },
       { name: 'description', content: APP_DESCRIPTION }
     ]
   })
@@ -55,7 +55,7 @@ function RouteComponent() {
           </h1>
           <p className="text-muted-foreground mx-auto max-w-lg text-base text-pretty">
             The cyber swiss army knife of lookup tools. Research information on
-            domains, IP&nbsp;addresses, email addresses, and more.
+            domains, IP&nbsp;addresses, emails, phone numbers, and more.
           </p>
         </hgroup>
 

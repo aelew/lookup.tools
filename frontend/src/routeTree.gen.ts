@@ -14,6 +14,7 @@ import { Route as ToolRouteImport } from './routes/_tool'
 import { Route as ToolDnsRouteImport } from './routes/_tool.dns'
 import { Route as ToolEmailRouteImport } from './routes/_tool.email'
 import { Route as ToolIpRouteImport } from './routes/_tool.ip'
+import { Route as ToolPhoneRouteImport } from './routes/_tool.phone'
 import { Route as ToolSubdomainsRouteImport } from './routes/_tool.subdomains'
 import { Route as ToolWhoisRouteImport } from './routes/_tool.whois'
 
@@ -41,6 +42,11 @@ const ToolIpRoute = ToolIpRouteImport.update({
   path: '/ip',
   getParentRoute: () => ToolRoute,
 } as any)
+const ToolPhoneRoute = ToolPhoneRouteImport.update({
+  id: '/phone',
+  path: '/phone',
+  getParentRoute: () => ToolRoute,
+} as any)
 const ToolSubdomainsRoute = ToolSubdomainsRouteImport.update({
   id: '/subdomains',
   path: '/subdomains',
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/dns': typeof ToolDnsRoute
   '/email': typeof ToolEmailRoute
   '/ip': typeof ToolIpRoute
+  '/phone': typeof ToolPhoneRoute
   '/subdomains': typeof ToolSubdomainsRoute
   '/whois': typeof ToolWhoisRoute
 }
@@ -65,6 +72,7 @@ export interface FileRoutesByTo {
   '/dns': typeof ToolDnsRoute
   '/email': typeof ToolEmailRoute
   '/ip': typeof ToolIpRoute
+  '/phone': typeof ToolPhoneRoute
   '/subdomains': typeof ToolSubdomainsRoute
   '/whois': typeof ToolWhoisRoute
 }
@@ -75,14 +83,16 @@ export interface FileRoutesById {
   '/_tool/dns': typeof ToolDnsRoute
   '/_tool/email': typeof ToolEmailRoute
   '/_tool/ip': typeof ToolIpRoute
+  '/_tool/phone': typeof ToolPhoneRoute
   '/_tool/subdomains': typeof ToolSubdomainsRoute
   '/_tool/whois': typeof ToolWhoisRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dns' | '/email' | '/ip' | '/subdomains' | '/whois'
+  fullPaths:
+    '/' | '/dns' | '/email' | '/ip' | '/phone' | '/subdomains' | '/whois'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dns' | '/email' | '/ip' | '/subdomains' | '/whois'
+  to: '/' | '/dns' | '/email' | '/ip' | '/phone' | '/subdomains' | '/whois'
   id:
     | '__root__'
     | '/'
@@ -90,6 +100,7 @@ export interface FileRouteTypes {
     | '/_tool/dns'
     | '/_tool/email'
     | '/_tool/ip'
+    | '/_tool/phone'
     | '/_tool/subdomains'
     | '/_tool/whois'
   fileRoutesById: FileRoutesById
@@ -136,6 +147,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolIpRouteImport
       parentRoute: typeof ToolRoute
     }
+    '/_tool/phone': {
+      id: '/_tool/phone'
+      path: '/phone'
+      fullPath: '/phone'
+      preLoaderRoute: typeof ToolPhoneRouteImport
+      parentRoute: typeof ToolRoute
+    }
     '/_tool/subdomains': {
       id: '/_tool/subdomains'
       path: '/subdomains'
@@ -157,6 +175,7 @@ interface ToolRouteChildren {
   ToolDnsRoute: typeof ToolDnsRoute
   ToolEmailRoute: typeof ToolEmailRoute
   ToolIpRoute: typeof ToolIpRoute
+  ToolPhoneRoute: typeof ToolPhoneRoute
   ToolSubdomainsRoute: typeof ToolSubdomainsRoute
   ToolWhoisRoute: typeof ToolWhoisRoute
 }
@@ -165,6 +184,7 @@ const ToolRouteChildren: ToolRouteChildren = {
   ToolDnsRoute: ToolDnsRoute,
   ToolEmailRoute: ToolEmailRoute,
   ToolIpRoute: ToolIpRoute,
+  ToolPhoneRoute: ToolPhoneRoute,
   ToolSubdomainsRoute: ToolSubdomainsRoute,
   ToolWhoisRoute: ToolWhoisRoute,
 }

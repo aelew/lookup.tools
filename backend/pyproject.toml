@@ -10,6 +10,7 @@ dependencies = [
     "meteorjson[orjson]>=3.13.0",
     "niquests>=3.21.6",
     "patch-package-py>=0.2.1",
+    "phonenumbers>=9.0.46",
     "robyn>=0.88.0",
     "robyn-rate-limits>=0.4.0",
     "tldextract>=5.4.0",

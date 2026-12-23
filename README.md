@@ -1,6 +1,6 @@
 # 🔎&nbsp;&nbsp;lookup.tools
 
-The cyber swiss army knife of lookup tools. Research information on domains, IPs, and email addresses.  
+The cyber swiss army knife of lookup tools. Research information on domains, IP addresses, emails, phone numbers, and more.  
 Check it out in action at https://lookup.tools!
 
 ## Built with
@@ -20,6 +20,8 @@ Check it out in action at https://lookup.tools!
 - [Robyn](https://robyn.tech): Fast Python web framework built in Rust
 - [asyncwhois](https://github.com/pogzyb/asyncwhois): Python utility for WHOIS and RDAP queries
 - [holehe](https://github.com/megadose/holehe): Python utility for checking registered accounts
+- [phonenumbers](https://github.com/daviddrysdale/python-phonenumbers): Python utility for parsing phone numbers
+- [Local Calling Guide](https://www.localcallingguide.com): Carrier and rate center data for North American numbers
 
 ## License
 

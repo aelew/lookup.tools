@@ -25,6 +25,18 @@ export function getLookupState({ status, data }: LookupQuery) {
   return { status };
 }
 
+const EMPTY_ERRORS: Partial<
+  Record<LookupTool, { status: number; error: string; message?: string }>
+> = {
+  dns: { status: 404, error: 'Domain not found' },
+  whois: { status: 404, error: 'Domain not found' },
+  phone: {
+    status: 400,
+    error: 'Phone number is invalid',
+    message: 'Check the number and country code, then try again.'
+  }
+};
+
 async function fetchLookup<T extends LookupResponse>(
   tool: LookupTool,
   q?: string
@@ -34,10 +46,12 @@ async function fetchLookup<T extends LookupResponse>(
       .get(`v1/resolve/${tool}`, { searchParams: { q } })
       .json<T>();
   } catch (error) {
+    const emptyError = EMPTY_ERRORS[tool];
+
     if (
-      (tool === 'dns' || tool === 'whois') &&
+      emptyError &&
       isHTTPError(error) &&
-      error.response.status === 404
+      error.response.status === emptyError.status
     ) {
       const body = await error.response
         .clone()
@@ -48,9 +62,12 @@ async function fetchLookup<T extends LookupResponse>(
         body !== null &&
         typeof body === 'object' &&
         'error' in body &&
-        body.error === 'Domain not found'
+        body.error === emptyError.error
       ) {
-        return { data: null, emptyMessage: body.error };
+        return {
+          data: null,
+          emptyMessage: emptyError.message ?? emptyError.error
+        };
       }
     }
 
